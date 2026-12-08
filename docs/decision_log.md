@@ -4172,6 +4172,84 @@ The fixes are in `2_inplace_fixes.patch` in the same folder; only `draft_Nasr.md
 - **Check of §11ag–§11ak for changes after a result was seen** (session record, file times, code hashes stored in the outputs; local evidence, not verifiable from git): no analysis script was changed after its result.
   `r1_fig_threshold_bracket.py` (Figure S5) was edited after its first drawing: marker style, drawing order and a legend label; no data, threshold or class. The rules were not blind: §11ag was written after Figure 1 had been seen, §11ag-2 and §11ag-3 after the Stage 1 result.
 
+### 11al. Could processing have produced the smooth 31–40 Hz component? — checks for the supervisor, rules (`R1-component-provenance`, 2026-12-08)
+
+**Requested by Amirhossein on 2026-12-08** after the supervisor saw §11aj. **Post-hoc, descriptive, for the supervisor.** No threshold, classification or manuscript text changes. Written before any comparison below was computed; details marked † are by Claude.
+**Already known when this was written:** §11ah–§11aj; the reclassified list (read from the outputs first, see below); the schema and the first rows of the QC files; and the rejected-epoch counts of the ROI manifests, which were printed while looking for the files. The epoch comparison is therefore not blind.
+
+**Reclassified participants, from the output files.** `no_peak` in `stage4/peak_detection/peaks_primary.csv` and `peak` in `review1/detrended_thresholds/report/r1_detrended_report_subjects.csv`; both classes recomputed from the stored peak heights and the 1,000 simulated null values per participant. **13:** sub-01, 09, 13, 14, 15, 19, 25, 26, 27, 33, 37, 39, 41.
+The five with a primary threshold above 0.50 (sub-01, 13, 19, 27, 39; §11ac) are all among them; the other eight are not in that set.
+
+**QC source.** † `Rest_Output/full_qc_summary.csv` and `triage_summary.csv` belong to the v1 pipeline (the latter has two rows) and do not describe the analysed spectra. Used instead: `stage3_p2_qc_summary39.csv`, the ROI export manifests (D12 epochs), and `d5_0_v2/line_noise_by_recording.csv` (line noise in the raw rest recording).
+**ASR** was applied only to the copy used to train the ICA. The analysed data were never modified by ASR, so the ASR fraction describes the recording and the training data, not a correction of these spectra.
+
+**Check Q (QC metrics), 13 reclassified against the other 26 of 39.** † Eight metrics: fraction of 2 s epochs rejected, interpolated channels, interpolated ROI channels, ASR-modified fraction, components removed, muscle components (p ≥ .8), channel-noise components (p ≥ .8), median 50 Hz line excess (dB).
+- Outlier: above Q3 + 1.5 × IQR of the 39. Group difference: rank-biserial r, exact permutation p, Holm over the eight. Also Spearman ρ over the 39 between each metric and the fall of the residual (minus the §11ah slope), Holm over the eight.
+- **Q1:** no outlier among the 13, and no Holm p < .05 in either family: "no technical problem detected in the available QC metrics". This is not evidence that the groups are equal (13 against 26 is a small comparison). **Q2:** otherwise, every outlier and difference is named; none is by itself a cause.
+
+**Check F (filters).** An impulse is passed through the functions and settings of Stage 3 part 1 (high-pass 0.5 Hz, resampling, four band-stop filters). **F1:** the power response departs from 1 by less than 0.01 log₁₀ units everywhere in 31–40 Hz: the filters cannot produce a fall of the size of §11ai (0.27 log₁₀ units between 31 and 39 Hz in the `no_peak` median). **F2:** otherwise, the response is reported and subtracted.
+
+**Check S (processing stages).** † The same 2 s epochs, the same non-interpolated ROI channels, the frozen Welch and aperiodic-only fit, at four stages, from the stored Stage 3 bundles: (A) online reference FCz, filters only; (B) average reference; (C) components removed except muscle; (D) all non-brain components removed, as in the pipeline. (E) is the stored pipeline export, with interpolation and the final re-reference.
+Quantities: slope and SD of the residual at 31–40 Hz; and, independent of the 2–40 Hz fit, the local log–log exponent at 31–40 and 40–47 Hz. The run stops unless E reproduces `noise_31_40Hz` and the §11ah slope in all 39, and unless the epochs are located exactly.
+- **S1:** at stage A the slope is negative in at least 12 of the 13, and the median ratio of the SD (A to E) is at least 0.5: the component was there before re-referencing, component removal and interpolation, so these steps did not create it.
+- **S2:** otherwise, this is not shown. S2 does not convict a later step: broadband muscle activity still present at A can hide a fall, and a reference next to the ROI (FCz) changes what is measured.
+- **Steps:** a step is named as contributing if it raises the median fall of the 13 by more than 25 % of the fall at E. For the removal of muscle components (C to D), unmasking and over-removal cannot be told apart.
+- **Interpolation** (D against E) concerns only participants with an interpolated ROI channel; they are listed.
+- All numerical limits are conventions.
+
+**What none of this can show.** That the component is neural. A muscle or instrumental source that was present at the electrodes passes check S as well as a brain source does. There was no EMG recording.
+
+**Figure for the supervisor.** Four of the 13, chosen by rule: the largest min(primary threshold − PW, PW − detrended threshold), i.e. the peak farthest from both lines. They are the clearest cases, not typical ones; Supplementary Figure S5 shows all 13. Per participant: the ROI spectrum (log₁₀ power, 2–40 Hz) with the fixed aperiodic component of the full fit and both thresholds drawn at their height above it;
+below it the same data relative to the aperiodic fit, where the thresholds are horizontal. Every beta-range Gaussian is marked by its state under each calibration. The refit must reproduce the stored peaks. Not a manuscript figure.
+
+Scripts `revision/review1/r1_filter_response.m`, `r1_component_provenance.py`, `r1_fig_reclassified.py`; output `Revision_Output\review1\component_provenance\` and `fig_reclassified\`. Nothing existing is overwritten.
+
+### 11am. Processing checks of the 31–40 Hz component — results, read against §11al (2026-12-08)
+
+**Post-hoc, descriptive.** Scripts `r1_filter_response.m`, `r1_component_provenance.py` (SHA-256 175c18d973a9…), `r1_fig_reclassified.py` (972b3ebb07c8…). `noise_31_40Hz` and the §11ah slope were reproduced in all 39 (largest deviation 1.4e-17).
+**Code changed after a partial output.** The first run printed the stage values of check S and then stopped, before writing a file or computing check Q, because sub-01, sub-02, sub-03, sub-04 have no ROI manifest. The epoch counts are now read from the ROI files themselves (equal to the manifests where these exist). No rule or calculation changed.
+
+**Check F: F1.** Largest departure of the power response from 1 at 31–40 Hz: 0.0014 log₁₀ units, against a fall of 0.27. The 50 Hz band-stop filter acts only above about 47 Hz, and the residual stops falling at about 40 Hz (§11ai). The filters are the same for all participants.
+
+**Check S: S1.** Medians; slope in log₁₀ units per Hz, SD of the residual at 31–40 Hz, local log–log exponent at 31–40 / 40–47 Hz.
+
+| Stage | Slope, 13 | Negative | SD, 13 | Local exponent, 13 | Slope, other 26 |
+|---|---|---|---|---|---|
+| A: online reference FCz, filters only | −0.0363 | 13 of 13 | 0.110 | 4.23 / 1.11 | −0.0122 |
+| B: average reference | −0.0293 | 13 of 13 | 0.088 | 3.99 / 1.07 | −0.0086 |
+| C: components removed except muscle | −0.0317 | 13 of 13 | 0.095 | 3.92 / 1.02 | −0.0070 |
+| D: all non-brain components removed | −0.0349 | 13 of 13 | 0.115 | 4.13 / 1.06 | −0.0108 |
+| E: pipeline export | −0.0355 | 13 of 13 | 0.115 | 4.41 / 1.06 | −0.0109 |
+
+Median ratio of the SD, A to E: 1.03. The fall is present before re-referencing, component removal and interpolation, so these steps did not create it. It does not come from the 2–40 Hz fit either: the local exponent, which does not use that fit, is far steeper at 31–40 than at 40–47 Hz.
+- **Steps:** none raises the median fall of the 13 by more than 25 % (largest: removal of muscle components, C to D, 9 %).
+- **Outside the rule, single participants:** the removal of muscle components accounts for 47 % of the final fall in sub-39, 38 % in sub-25 and 33 % in sub-14. In sub-39 the SD at stage A is 0.43 of the final one. Unmasking and over-removal cannot be told apart (§11al).
+- **Interpolated ROI channels among the 13:** sub-13 (FC2) and sub-19 (Cz). Interpolation and the final re-reference change the fall by −1 % and 7 %.
+
+**Check Q: Q2, because of one outlier.** Median [range]; r and ρ as in §11al; p exact / Holm.
+
+| Metric | 13 reclassified | Other 26 | r | p / Holm | ρ with the fall (Holm p) | Outliers, 13 | Outliers, other 26 |
+|---|---|---|---|---|---|---|---|
+| Rejected epochs (fraction) | 0 [0, 0.045] | 0 [0, 0.0667] | −0.19 | 0.299 / 1.000 | −0.42 (0.058) | sub-25 | sub-07, sub-17, sub-18, sub-40 |
+| Interpolated channels | 5 [1, 11] | 3 [0, 13] | 0.15 | 0.445 / 1.000 | −0.07 (1.000) | – | – |
+| Interpolated ROI channels | 0 [0, 1] | 0 [0, 3] | −0.17 | 0.332 / 1.000 | −0.23 (0.960) | – | sub-16, sub-23, sub-24 |
+| ASR-modified fraction (training copy) | 0.207 [0.0185, 0.432] | 0.235 [0.0163, 0.682] | −0.08 | 0.713 / 1.000 | −0.13 (1.000) | – | sub-34 |
+| Components removed | 25 [11, 35] | 25.5 [8, 42] | −0.09 | 0.642 / 1.000 | −0.25 (0.897) | – | sub-34 |
+| Muscle components | 18 [5, 28] | 14.5 [3, 37] | 0.04 | 0.854 / 1.000 | −0.09 (1.000) | – | sub-34 |
+| Channel-noise components | 5 [1, 19] | 6.5 [0, 19] | −0.05 | 0.808 / 1.000 | −0.09 (1.000) | – | – |
+| 50 Hz line excess, raw (dB) | 22.9 [15.2, 30.2] | 19.5 [9.83, 27.4] | 0.30 | 0.134 / 1.000 | 0.23 (0.960) | – | – |
+
+- **The outlier:** sub-25, 13 of 289 epochs rejected (4.5 %). The fence is low because most participants lost no epoch; the exclusion limit is 50 %. Four of the other 26 are outliers on the same metric.
+- No group difference and no association reaches Holm p < .05. The strongest association (rejected epochs, uncorrected p = .007) is negative: more rejected epochs go with a smaller fall.
+- 13 against 26 is a small comparison. This is no evidence that the groups are equal.
+
+**What can be said.** No technical problem that would explain the component was found in the available metrics, and the filters, re-referencing, component removal and interpolation did not create it. **What cannot be said:** that it is neural. A source present at the electrodes, muscle included, passes check S. There was no EMG recording.
+
+**Figure.** `fig_reclassified\reclassified_spectra.png` and `.pdf`: sub-01, sub-13, sub-19, sub-27, by the rule of §11al. All four belong to the five with a primary threshold above 0.50, so they are the extreme cases; in sub-14 and sub-25 the peak lies within 0.004 and 0.013 of the primary threshold.
+Visible in the figure, no verdict: in sub-19 the peak at 28.0 Hz has an upper flank that runs through 31–36 Hz, i.e. into the calibration band. In sub-13 the fitted Gaussian is at the 8 Hz width limit, spans alpha and low beta and follows the spectrum poorly; it is not a convincing discrete beta peak. In sub-01 the peak carries the alpha-harmonic flag (§11aj).
+
+The manuscript is not changed by this entry.
+
 ## File locations (as of 2026-11-02)
 - Decision log: `github/eeg-beta-project/docs/decision_log.md` (repo `ahfeizi/EEG-Beta-Power-MSIT`, branch `revision-v2`).
 - Pre-registration: `github/eeg-beta-project/docs/zenodo_preregistration_stage4.md` (same repo/branch).
