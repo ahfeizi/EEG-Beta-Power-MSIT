@@ -4163,6 +4163,15 @@ The fixes are in `2_inplace_fixes.patch` in the same folder; only `draft_Nasr.md
 - **Search:** both md files were searched for further statements of this kind. None was found in the supplement.
 - **Pre-registration note (approved by Amirhossein, 2026-12-08; applied, not committed):** Methods now states that the pre-registration (§3.1.1) calls these channels unrelated to the analysis region, whereas Cz and C4 belong to it, and that this affects no rule or result. The clause "two of which (Cz and C4) also belong to the analysis region" was removed from the preceding sentence there as a repetition; it stays in Limitations. The supplement has no section on deviations from the pre-registration, and none was created. Patch: `3_prereg_note.patch` in the same folder.
 
+**Order of rules, code and results: the statement in Methods corrected, 2026-12-08 (requested and approved by Amirhossein; applied to the manuscript).** Patch: `_review\2026-12-08_code_timing\1_line85.patch`. No result changes.
+- **Error:** Methods said "All analyses were run on code committed before the analysis it governs". This is not true of all analyses. The sentence now separates the recording of a decision rule from the commit of the code.
+- **Code committed before the run:** among others, the pre-registered resting peak detection (tag `S4-prereg-frozen`) and the task peak detection (tag `S5-task-peak-frozen`).
+- **Code committed after the run:** among others, the matched rest-to-task comparison (output 2026-11-08 21:19, code committed 21:37; its rule, §10o, was committed at 21:14) and all scripts of §11ac–§11ak (run on 2026-12-07, committed on 2026-12-08 in `68fb43e`).
+- **Rule also committed after the run:** some post-hoc analyses, among them the harmonic permutation test (§11q) and all of §11ac–§11ak. For these, git does not show that the rule came first.
+  Two items had no rule beforehand: the notes of §11ac, written after their numbers had been read (as stated there), and the redrawn Figure S2, which only plots stored counts.
+- **Check of §11ag–§11ak for changes after a result was seen** (session record, file times, code hashes stored in the outputs; local evidence, not verifiable from git): no analysis script was changed after its result.
+  `r1_fig_threshold_bracket.py` (Figure S5) was edited after its first drawing: marker style, drawing order and a legend label; no data, threshold or class. The rules were not blind: §11ag was written after Figure 1 had been seen, §11ag-2 and §11ag-3 after the Stage 1 result.
+
 ## File locations (as of 2026-11-02)
 - Decision log: `github/eeg-beta-project/docs/decision_log.md` (repo `ahfeizi/EEG-Beta-Power-MSIT`, branch `revision-v2`).
 - Pre-registration: `github/eeg-beta-project/docs/zenodo_preregistration_stage4.md` (same repo/branch).
