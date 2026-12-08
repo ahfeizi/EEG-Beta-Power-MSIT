@@ -3583,6 +3583,586 @@ the same paragraph, line 15; Discussion, lines 184 and 190) attribute findings o
 about independence; they are unchanged. `supplementary.md` does not cite the paper. §11p's change of "the logic
 already established for …" to "the logic proposed for …" stands.
 
+### 11ac. Sensitivity wording in the manuscript, and transparency notes on the §11h table (`R1-sens-note`, 2026-12-07)
+
+**Post-hoc, descriptive.** Nothing in §11c or §11h changes: the minimum detectable height (MDE) stays the smallest PW
+with **pooled point-estimate** CF-matched (±2 Hz) detection ≥ 0.80 over the 14 `no_peak` participants; 18 of 20 cells
+reach it at 151–216 %, two (14 Hz × 8 Hz, 29 Hz × 8 Hz) do not. No classification of §9 changes.
+
+**Order of events, stated exactly.** The numbers of all three notes were read from existing outputs on 2026-12-07, while
+tracing the 151–216 % claim to its source, **before** this entry was written. They are therefore not pre-specified, and
+no verdict is attached to them. Claude first reported three `no_peak` participants with a threshold above 0.50;
+Amirhossein corrected this to five, and the check against `peaks_primary.csv` confirms five.
+
+**Decided by Amirhossein (2026-12-07).**
+1. "18 of 20 frequency–bandwidth combinations" is kept; a suggested "most tested combinations" is not adopted.
+2. The full statement (pooled over the 14 participants without a detected peak, 18 of 20 combinations, two band-edge
+   combinations not reached) appears in the Abstract and Results only. The Introduction, Discussion and Conclusion
+   carry a short pointer to Results and S5, and the Introduction carries no result numbers.
+3. The variant based on the confidence interval's lower limit is reported in Supplementary S5 only, as a transparency
+   note. Rejected: replacing 151–216 % in the main text (the point-estimate rule was fixed in §11c before the run).
+4. The spread between participants is reported in S5, with one sentence in Results that the rates are pooled.
+5. The Results sentence that the absence is "a property of those participants' spectra and not of a noisy detection" is
+   rewritten (below).
+
+**Wording withdrawn** (`Paper/draft_Nasr.md`).
+- "in their own spectra ... reliably" (Abstract, Introduction, Conclusion): the 80 % is a pooled rate, and not every
+  participant reaches it.
+- "a bound that excludes peaks", "it excludes a large peak" (Discussion): a detection rate of 80 % does not exclude a
+  peak.
+- "a property of those participants' spectra and not of a noisy detection" (Results): split-half agreement shows that
+  the classification is repeatable, not that it is sensitive, because a high threshold applies to both halves.
+
+**Note 1 (CI lower limit).** The §11c rule with the Clopper–Pearson 95 % lower limit of the pooled rate in place of the
+rate. **Note 2 (spread between participants).** Each participant's own ±2 Hz detection rate (200 simulations) at the
+§11c MDE of each cell: the lowest, the highest, and how many of the 14 are ≥ 0.80. **Note 3 (thresholds above the tested
+range).** The `no_peak` participants whose full-record p95 threshold exceeds 0.50, the largest PW tested: sub-01 (0.871),
+sub-27 (0.550), sub-19 (0.530), sub-39 (0.523), sub-13 (0.511). This does not make a peak of PW 0.50 undetectable in
+them, because the fitted height varies around the injected one; their own rates at PW 0.50 are reported in S5.
+Script `revision/review1/r1_sens_cf_note.py`; it stops unless it reproduces `r1_sens_cf_mde.csv` in all 20 cells. Output
+`Revision_Output\review1\sens_cf_note\` (`r1_sens_cf_note.csv`, `.json`). It reads existing outputs and rewrites none.
+
+- **Data-leakage check:** notes 1–2 use simulated data only; note 3 uses the existing Stage-4 thresholds and classes. No
+  new real 13–30 Hz quantity is computed and no classification changes.
+
+### 11ad. Do the `peak` and `no_peak` groups differ in threshold and spectral roughness? — decision rule (`R1-class-roughness`, 2026-12-07)
+
+Requested by Amirhossein on 2026-12-07 (quantities, groups, test and effect size are his; the points marked † were left
+open and are fixed here by Claude). Written before the script exists and before any test statistic, p value, effect size or
+interval was computed. **Post-hoc:** not part of the pre-registration. It changes no classification and no
+pre-registered quantity.
+
+**Question.** The manuscript (`Paper/draft_Nasr.md`, Discussion, line 190) reads the absence of a detected peak as beta
+activity that "more closely resembles an extension of the aperiodic 1/f background than a discrete oscillatory rhythm".
+That reading needs the two groups to have been searched with comparable sensitivity. Were they?
+
+**What had already been seen, stated exactly.** This rule is **not blind to the direction**. While checking §11ac, the
+per-participant p95 thresholds were listed by class, and their group medians were computed (`no_peak` 0.442, `peak` 0.153);
+the 39 values of σ_i were printed in the same output without a class label; §7a already lists the six participants with the
+largest σ_i (five are `no_peak`) and the five with σ_i = 0 (all `peak`). The grouped values of `noise_31_40Hz` had not been
+looked at, but σ_i is calibrated to them, so their direction is predictable. What is fixed in advance is the test, the interval, the
+correction and the reading, not the expectation.
+
+**Quantities** (existing Stage-4 outputs, read and never rewritten).
+- (a) full-record p95 threshold, `sim_rough/thresholds_per_subject.json`;
+- (b) σ_i, `rough_sigma` in `rough_sigma_per_subject.csv`;
+- (c) `noise_31_40Hz` in `stage4_extraction_fixedonly.csv`: the SD of log₁₀ power minus the aperiodic-only curve over 31–40 Hz.
+
+**σ_i is calibrated on 31–40 Hz, outside the beta band (13–30 Hz).** This has two consequences, and both must be stated
+wherever the result is reported.
+1. A participant's own beta peak does not enter σ_i directly, so a group difference in (b) or (c) is not produced by the
+   beta peaks themselves. It is not fully independent of them: the subtracted curve is fitted over 2–40 Hz, and the tail of
+   a wide peak near 30 Hz can reach 31 Hz.
+2. The threshold applies the 31–40 Hz roughness to 13–30 Hz. That extrapolation was assumed, never tested (§7a). Also,
+   (c) is an SD around a straight line in log–log space, so a smooth misfit at 31–40 Hz (curvature, or muscle activity)
+   counts as roughness. If 31–40 Hz is rougher than the beta band in some participants, their thresholds are too high.
+
+**The three quantities are one line of evidence, not three.** σ_i is calibrated to (c), and (a) is simulated from σ_i.
+Moreover, (a) is part of the definition of the classes (`peak` = largest beta PW ≥ own threshold), so for equal peak
+heights a higher threshold alone puts a participant in `no_peak`. A difference in (a) is therefore partly built in and
+**carries no verdict**; (b) and (c) carry it.
+
+**Groups.** `class_p95` in `peaks_primary.csv`: `peak` n = 24, `no_peak` n = 14. The `poor_fit` participant (sub-34) is in neither.
+The script stops if the counts differ.
+
+**Test.** Two-sided Mann–Whitney U, α = .05. † Exact p without ties; with ties (expected for σ_i: zeros and a 0.01 grid),
+the tie-corrected normal approximation with continuity correction. † Holm correction across the three tests
+(`stage5_erd_stats.holm`, imported).
+
+**Effect size.** Rank-biserial r = 2U/(n₁n₂) − 1, with U counted for `no_peak` and ties as one half (Kerby, 2014).
+**Positive r: `no_peak` higher.**
+
+† **95 % CI of r, with a fixed fallback.** Primary: θ = U/(n₁n₂), DeLong variance from the placement values, normal
+interval on the logit of θ, transformed back to r = 2θ − 1 (stays inside −1 to 1). Fallback: percentile bootstrap, resampling
+participants within each group. BCa is not a candidate (undercoverage at n = 20, §11w). **Check before the real data:** normal samples with
+n = 24 and 14, true r = 0, 0.4, 0.8, SD ratio (`no_peak` : `peak`) 1 and 2; 2,000 datasets per cell for the primary interval
+and 1,000 (B = 1,999) for the fallback; seed 20261207. The primary interval is used if its coverage is ≥ 0.92 in all six
+cells; otherwise the fallback, if it is; otherwise the script stops. A dataset with θ = 0 or 1 counts as not covered.
+Real data: bootstrap B = 10,000, seed 20261208; both intervals are stored, only the chosen one is interpreted.
+
+**Descriptives, no verdict.** Median, quartiles and range per group; number of σ_i = 0 per group; † Spearman ρ between
+the three quantities over the 38 participants (how redundant they are).
+
+**Reading, fixed now.** "Higher" = Holm p < .05 **and** the 95 % CI of r wholly above 0.
+- **R1. (b) and (c) both higher in `no_peak`:** the two groups were not searched with comparable sensitivity. The text
+  must say so; line 190 may not present the absence as evidence that beta in these participants lacks a discrete rhythm;
+  a Limitations sentence is added. *Not* allowed: that peaks were missed in these participants, that roughness explains
+  the absence, or any re-estimate of the 14 of 38. Rough spectra without a peak and a peak hidden by roughness give
+  the same result here.
+- **R2. Neither is higher, and neither is lower:** no group difference was detected. This is not evidence of comparable
+  sensitivity (n = 24 and 14); the intervals are reported. Line 190 is bounded by §11h and §11ac only.
+- **R3. Anything else** ((b) and (c) disagree, or either is lower in `no_peak`): reported as it is, with no claim about
+  comparable sensitivity in either direction; line 190 is worded as cautiously as under R1, without asserting a difference.
+
+**Not done here:** no adjustment of prevalence for roughness, no roughness cut-off, no re-classification, and no look at
+13–30 Hz roughness. Each would need its own rule.
+
+Script `revision/review1/r1_class_roughness.py`; output `Revision_Output\review1\class_roughness\` (new folder, nothing
+overwritten).
+
+- **Data-leakage check:** uses existing Stage-4 outputs and classes; no new real 13–30 Hz quantity is computed.
+
+#### 11ad-1. Amendment: the interval of r, after the first calibration failed (2026-12-07)
+
+Decided by Amirhossein on 2026-12-07, **before any §11ad statistic was computed on the real data**. The text of §11ad above is
+left as written; only its CI paragraph is superseded.
+
+**What happened.** The first calibration (`r1_class_roughness_synthetic.json`) triggered the §11ad stop rule: neither interval
+reached 0.92 in all six cells. Lowest coverage: logit–DeLong with the normal quantile 0.8965, percentile bootstrap 0.847, both at true
+r = 0.8 with SD ratio 2. The script stopped and the real data were not read. Alternatives were then compared on synthetic data only, outside
+the repository (exploratory, other seed, 12 cells, 10,000 datasets each); lowest coverage: logit–DeLong with a t quantile 0.932, a
+Newcombe-type score interval 0.922, Fisher z 0.709.
+
+**Interval.** The same logit–DeLong interval with the t quantile in place of the normal one, with Satterthwaite degrees of freedom
+df = (v₁ + v₂)² / (v₁²/(n₁ − 1) + v₂²/(n₂ − 1)), where v₁ and v₂ are the two terms of the DeLong variance.
+
+**Official calibration.** The same six cells and the same criterion (coverage ≥ 0.92 in every cell; θ = 0 or 1 counts as not covered), with
+a new seed, 20261209, and 10,000 datasets per cell instead of 2,000, so that simulation error does not decide the outcome. New file
+`r1_class_roughness_synthetic2.json`; the failed calibration is kept and reported. The method was chosen after the exploratory comparison, so
+this calibration confirms it on fresh data; it is not a blind test of it.
+
+**Fallback, fixed now (Amirhossein).** If any cell is below 0.92, **no further CI method is tried**. Then: r is reported without a CI; the p values
+are exact Mann–Whitney p values, Holm-corrected; Supplementary S5 states that no CI method met the coverage criterion; and the §11ad reading is
+applied with p only ("higher" = Holm p < .05 and r > 0; "lower" = Holm p < .05 and r < 0). With ties, "exact" means the full permutation
+distribution of the rank sum over the observed midranks, two-sided as the probability of a deviation from its mean at least as large as the observed one.
+The script stores this exact p in either case; it is interpreted only in the fallback.
+
+**Unchanged:** quantities, groups, test, Holm correction, effect size, descriptives, R1–R3, and (a) carrying no verdict. If the
+calibration passes, only the chosen interval is computed on the real data; the two failed ones are not.
+
+### 11ae. Threshold and spectral roughness of the `peak` and `no_peak` groups — results, read mechanically against §11ad (2026-12-07)
+
+**Post-hoc** (§11ad, §11ad-1). Script `revision/review1/r1_class_roughness.py`, the same file (SHA-256 51d27ac573a9…) for the official
+calibration and the single real-data run, exit code 0 in both. Output `Revision_Output\review1\class_roughness\`:
+`r1_class_roughness.json`, `_stats.csv`, `_values.csv`, `_synthetic2.json`; the failed first calibration is `_synthetic.json`, and the
+script version that ran it is kept beside it as `r1_class_roughness_v1_snapshot.py`.
+
+**Official calibration (§11ad-1): passed.** Coverage 0.9682, 0.9732, 0.9661, 0.9667, 0.9600 and 0.9339 (true r 0, 0, 0.4, 0.4, 0.8, 0.8; SD ratio
+1, 2 in turn). Lowest 0.9339 ≥ 0.92, so the CI is reported and the p-only fallback does not apply.
+
+**Results** (`no_peak` n = 14, `peak` n = 24; positive r: `no_peak` higher).
+
+| Quantity | Median `no_peak` | Median `peak` | U | p (method) | Holm p | r | 95 % CI |
+|---|---|---|---|---|---|---|---|
+| (a) full-record p95 threshold | 0.4421 | 0.1527 | 281.0 | 0.000363 (exact) | 0.00109 | 0.6726 | [0.2563, 0.8784] |
+| (b) σ_i | 0.4350 | 0.1400 | 281.5 | 0.000615 (tie-corrected) | 0.00109 | 0.6756 | [0.2641, 0.8790] |
+| (c) `noise_31_40Hz` | 0.1050 | 0.0396 | 280.0 | 0.000417 (exact) | 0.00109 | 0.6667 | [0.2575, 0.8731] |
+
+σ_i = 0 in 0 `no_peak` and 5 `peak` participants. Exact permutation p for (b), stored and not interpreted: 0.000321. Spearman ρ over the 38: (a)–(b) 0.9982,
+(a)–(c) 0.9952, (b)–(c) 0.9974. The three Holm values are equal because the step-down keeps them monotone.
+
+**Reading, applied as written: R1.** (b) and (c) are both higher in `no_peak`. The two groups were not searched with comparable sensitivity; the
+text must say so; line 190 may not present the absence as evidence that beta in these participants lacks a discrete rhythm; a Limitations
+sentence is added. (a) carries no verdict. As fixed in §11ad, this does **not** show that peaks were missed or that roughness explains the absence, and the
+14 of 38 is not re-estimated.
+
+**σ_i is calibrated on 31–40 Hz, outside the beta band** (§11ad). Both consequences are stated in S5; the main text states that the roughness
+level is assumed, not shown, to hold within the beta band.
+
+**Manuscript text** (`Paper/draft_Nasr.md`, `supplementary_Nasr.md`): Discussion line 190 rewritten, the sixth limitation extended, a new paragraph and
+table in S5, DeLong et al. (1988) added to the references.
+
+### 11af. Manuscript wording brought into line with the §11ae reading (R1) (`R1-text-nondetection`, 2026-12-07)
+
+Text only; no number, classification or analysis changes. Requested by Amirhossein on 2026-12-07.
+
+**Rule applied.** §11ad R1 does not allow the missing peaks to be presented as evidence that these participants lack a
+discrete beta rhythm. `draft_Nasr.md` and `supplementary_Nasr.md` were searched for every wording of that kind ("absence",
+"absent", "lacking", "missing", "undefined", "where a peak existed", "who did have a peak", "monotonically", "1/f"). Wording that states an
+absence as a fact about the participants becomes wording about detection ("non-detection", "with a detected peak"). Statements
+already about detection are left as they are.
+
+**Limitations, item 6.** "not that their classification is in doubt" is replaced: the parametric bootstrap supports the statement that no
+peak was detected in the 14, and does not show that they have none. "That test" and "this analysis" become "the parametric
+bootstrap" and "the bootstrap", because the roughness comparison now stands between them and what they referred to. The matching
+sentence in S5 is limited to that test.
+
+**Edge-based methods.** A spectral maximum at a band edge was described as indicating a monotonic spectrum. It shows only that no local
+maximum inside the band exceeds the level at the edge, and the text now says that. The title of Table 1 and the caption of Figure S2 say "flagged", not
+"lacking a beta peak".
+
+**Two fixes made by Amirhossein when approving the text (2026-12-07).**
+- Discussion, line 194: the proposed "if no resting beta peak can be detected in more than a third of healthy adults" generalised to a
+  population. It now reads "in more than a third of participants, as in this sample of healthy adults".
+- Results, line 101: the proposed "a beta-band spectral peak that is both detectable and clearly independent of alpha" dropped "discrete".
+  It now reads "a detected beta-band peak that is both discrete and clearly independent of alpha".
+
+**Not changed: the title** ("Absent resting beta peaks ..."), pending a decision by Amirhossein with the supervisor.
+
+### 11ag. Is `noise_31_40Hz` roughness or a smooth misfit? — two-stage decision rule (`R1-residual-trend`, 2026-12-07) — **approved by Amirhossein on 2026-12-07 with the two amendments of §11ag-1**
+
+Requested by Amirhossein on 2026-12-07; the structure (two stages, linear trend, gate, bracketing, confirmation before Stage 2) is his. Points
+marked † were left open and are proposed here by Claude. Written before any residual was decomposed and before any script exists. **Post-hoc.**
+**The pre-registered classification (§9: 24 `peak`, 14 `no_peak`, 1 `poor_fit`) stays primary whatever the outcome.**
+
+**Question.** `noise_31_40Hz` is the SD of log₁₀ power around the fixed aperiodic-only curve over 31–40 Hz (§7a). A smooth departure from that curve
+raises it exactly as bin-to-bin roughness does, but the generator turns all of it into roughness that is independent from bin to bin and applies it to 13–30 Hz
+as well. If part of σ_i is smooth misfit, the beta thresholds of those participants are too high for their actual roughness.
+
+**This rule is not blind.** The hypothesis was formed **after viewing Figure 1**, which shows every participant's residual over 2–40 Hz, including
+the beta range, with the beta-range Gaussians and the participant's own threshold. What was noticed: a smooth fall at 31–40 Hz in several
+`no_peak` participants (sub-13, 25, 26, 33, 39) and also in some `peak` participants (sub-02, 38). The same figure shows which `no_peak` participants lie just
+below their threshold, and the thresholds, σ_i, `noise_31_40Hz` by class and the largest beta PW of each half have all been seen (§11ac–§11ae).
+Who would change class if thresholds fell is therefore partly foreseeable. Figure 1 plots the residual of the **full** fit; the quantity below comes
+from the **aperiodic-only** fit, so the two need not look alike. No trend fraction or detrended SD has been computed.
+
+#### Stage 1 — diagnostic (no simulation)
+
+**Quantities.** For each of the 39 participants, from the rest ROI files with the frozen code (`load_roi`, `welch_runs`, `aperiodic_only`): the aperiodic-only residual
+in the 19 bins from 31 to 40 Hz. **One model of the smooth part, fixed now: a straight line in frequency (Hz), ordinary least squares with an intercept.**
+No other shape is tried: 19 bins do not support a choice between shapes.
+- **Trend fraction** T = SS_trend / SS_total (the R² of the line; SS about the mean): the share of the `noise_31_40Hz` variance explained by the trend.
+- **Detrended SD** = √(SS_residual / 18). † The divisor stays 18, as in `noise_31_40Hz`, so that `noise_31_40Hz`² × (1 − T) = detrended SD².
+- Slope of the line, descriptive (its sign separates a fall from a rise).
+
+**Reproduction check.** The script stops and writes nothing unless it reproduces `noise_31_40Hz` of `stage4_extraction_fixedonly.csv` within 1e-9 in all 39.
+
+**What T can and cannot show.** A line misses curvature, so T can understate the smooth part. Real roughness also produces some slope by chance, so T can overstate
+it: for 19 independent bins the expected T is 1/18 ≈ 0.06, and somewhat more if neighbouring bins are correlated. T says nothing about the beta band itself.
+
+**Report.** T, detrended SD and slope per participant; median, quartiles and range by class. `no_peak` (14) against `peak` (24), sub-34 listed but in neither group: two-sided Mann–Whitney U,
+rank-biserial r (positive: `no_peak` higher), 95 % CI by the §11ad-1 method (logit–DeLong, t quantile, Satterthwaite df; calibrated for these group sizes, not recalibrated), p as in §11ad.
+Two comparisons, T and detrended SD; † Holm over the two. "Higher" = Holm p < .05 and CI wholly above 0.
+
+**Gate.** Stage 2 becomes eligible if **either** holds:
+- **G1:** the median T of the 14 `no_peak` participants is ≥ **0.50** †. Then, in at least half of them, at least half of the variance is trend, and the detrended SD is
+  at most 0.71 of `noise_31_40Hz`. The `no_peak` median is used because the thresholds of these participants carry the 14 of 38.
+- **G2:** T is higher in `no_peak` than in `peak`, **and** the `no_peak` median T is ≥ **0.25** † (detrended SD at most 0.87 of `noise_31_40Hz`). The floor keeps a class
+  difference between two negligible fractions from opening Stage 2.
+
+**Reading of Stage 1.**
+- **Gate fails:** a linear trend is not a main source of `noise_31_40Hz` in the `no_peak` group. Stage 2 is **not run**, and no other trend model is tried. This does not validate
+  the thresholds: curvature and the 31–40 → 13–30 Hz extrapolation stay untested, and the S5 caveat stays.
+- **Gate passes:** part of σ_i in the `no_peak` group is smooth misfit. This does **not** show that a threshold is too high or that a peak was missed. Work stops, the result is
+  shown, and Stage 2 runs only after Amirhossein confirms.
+- **Detrended SD, read separately from the gate.** Higher in `no_peak`: the difference of §11ae does not rest on the trend alone, and R1 stands as worded. Not higher: the
+  wording "rougher spectra" is no longer supported as it stands and must be revised to "larger deviations from the aperiodic fit at 31–40 Hz". R1 itself (higher thresholds, so
+  not comparable sensitivity) does not change, because the thresholds used are the same.
+
+#### Stage 2 — bracketing sensitivity analysis (only if the gate passes **and** Amirhossein confirms)
+
+**Recalibration.** σ*_i by the procedure of §7a (same grids, 50 repetitions per point, same refinement, floor and extension rules) with one change: the target is the participant's
+detrended SD, and **every simulated spectrum is detrended in the same way** before its SD is taken. A participant unresolved at σ = 1.00 stops the run.
+**Thresholds.** Frozen generator and pipeline at σ*_i: 1,000 nulls per participant at full length and 1,000 per half-length cell (47 cells, §7c); p95 primary, p90 and p99 as the grid (full length).
+† The original seeds and spawn keys are reused (20261102, 20261030, 20261103), so that old and new thresholds differ through σ and not through a new random draw.
+**Check before the run.** With the original target and σ_i, the new script must reproduce the stored σ_i and the full- and half-length thresholds of sub-01, sub-10 and sub-06 (highest, intermediate and zero σ_i).
+**Reclassification.** No refit: the stored largest beta PW (`peaks_primary.csv`, `split_half.csv`) against the new thresholds, with the frozen rule (PW ≥ threshold). `poor_fit` is unchanged.
+sub-17 has no beta-range Gaussian and cannot become `peak` at any threshold.
+
+**Why this is a bracket and not a correction.**
+- **Current thresholds: the conservative bound.** All of the 31–40 Hz deviation is treated as roughness, so a peak is harder to detect.
+- **Detrended thresholds: the lenient bound.** The trend is removed from the calibration, but the simulation still does not model the smooth misfit. In a real spectrum, such a misfit can
+  be absorbed as a broad Gaussian in the beta band, and the nulls contain nothing of the kind. The false-positive rate at these thresholds may therefore exceed 5 %, by an unknown amount.
+- The bracket concerns **this one question**, the treatment of the trend. It is not a bound on the true number of participants with a beta peak: §11h (liberal false-positive rate under
+  parameter uncertainty) and the untested extrapolation to 13–30 Hz apply to both ends.
+- The order is expected, not guaranteed: if a participant's real trend is smaller than the simulated one, σ*_i can exceed σ_i, and for that participant the bounds swap. The number of such cases is reported.
+
+**Report.** σ_i against σ*_i and old against new thresholds, per participant. The 2 × 2 table of the current and the detrended class, **with changes in both directions listed by participant**
+(`no_peak` → `peak` and `peak` → `no_peak`); CF, PW and BW of every changed participant, and how many have BW at the 8 Hz limit (the broad-Gaussian concern). Counts and Clopper–Pearson 95 % CIs at p90, p95
+and p99. Split-half agreement and ICC(2,1) of PW at the new half-length thresholds, descriptive. The detection-power simulations (§7b, §11c) are not repeated, so no sensitivity is stated for the lenient bound.
+
+**Reading of Stage 2.** N = number of `no_peak` participants among the 38 at the detrended p95. The criterion is the manuscript's own claim, "more than a third": 13 of 38 is 34.2 %, 12 of 38 is 31.6 %.
+- **B1, N ≥ 13:** the claim holds at both ends of the bracket. The text may say so, with both counts.
+- **B2, N ≤ 12:** the claim holds only at the conservative end. Wherever the 14 of 38 or "more than a third" is given as the result, both counts must accompany it, and the title may not rest on the prevalence or absence of peaks.
+- In both cases, changes in both directions are reported even if the net count hardly moves, the detrended counts are labelled post-hoc, and they never replace 14 of 38 as the primary result.
+
+**Compute cost of Stage 2, stated in advance.**
+
+| Step | Simulations |
+|---|---|
+| Recalibration of σ*_i | about 28,900 (the number the original calibration needed: 578 grid points × 50); at most 48,750 (39 × 25 points × 50) |
+| Full-length nulls | 39,000 (39 × 1,000) |
+| Half-length nulls | 47,000 (47 × 1,000) |
+| Reproduction check (3 participants) | at most 9,750 |
+| **Total** | **about 125,000; at most 144,500** |
+
+At the rate of the Item 3B run on this computer (560,000 simulations in 9 h 45 min, about 16 per second), this is about 2.2 to 2.5 hours. The figure is restated before the run. Stage 1 needs no simulation.
+
+**Files.** Stage 1: `revision/review1/r1_residual_trend.py`, output `Revision_Output\review1\residual_trend\`. Stage 2: `revision/review1/r1_detrended_thresholds.py`, output `Revision_Output\review1\detrended_thresholds\`, written only
+after confirmation. Nothing under `revision/stage4/` or `Revision_Output\stage4\` is changed. The manuscript is not changed by this entry.
+
+- **Data-leakage check:** Stage 1 uses the residual at 31–40 Hz only (the curve is fitted over 2–40 Hz, as in §7a). Stage 2 computes no new real 13–30 Hz quantity, but it compares already known beta PW values with
+  new thresholds, after those values and Figure 1 have been seen. Its result cannot be read as confirmatory.
+
+#### 11ag-1. Amendments to the Stage 1 gate: the "higher" rule and a generator reference (2026-12-07)
+
+Decided by Amirhossein on 2026-12-07, **before any residual was decomposed and before the Stage 1 script was written**. The text of §11ag above is left as
+written; where it differs from this amendment, the amendment holds. All other values of §11ag are approved as proposed: 0.50 and 0.25, Holm over two comparisons,
+the divisor 18, the original seeds in Stage 2, the 13-of-38 reading, and the two added caveats. Points marked † are details fixed here by Claude.
+
+**Amendment 1: "higher" in G2.** It means the §11ad reading rule, Holm p < .05 **and** the whole 95 % CI of r above 0. It never means a raw difference in medians.
+
+**Amendment 2: generator reference.** A line fitted to about 19 correlated bins explains some variance even without any smooth misfit. The gate must therefore test the trend
+beyond what the current generator already produces.
+- For each of the 39 participants, **100 null spectra** from the current generator (the participant's offset, exponent, σ_i and run lengths, no peak), through the same Welch and fooof aperiodic-only code as the
+  real data. T is computed on their 31–40 Hz residuals in the same way. 3,900 simulations in total.
+- † New fixed seed **20261210**, spawn key (participant index in `read_pairs` order). † A failed aperiodic-only fit stops the run, as in the calibration (§7a).
+- **Excess T_i = real T_i − median of the 100 simulated T of participant i.** It can be negative.
+- **G1 and G2 are applied to excess T, not to raw T:**
+  - **G1:** median excess T of the 14 `no_peak` participants ≥ 0.50.
+  - **G2:** excess T higher in `no_peak` than in `peak` (Amendment 1) **and** median excess T of `no_peak` ≥ 0.25.
+- The two comparisons in the Holm correction are now **excess T** and **detrended SD**. The detrended SD and its reading do not change.
+
+**Also reported, no verdict.** Raw T per participant and by class; † the class comparison of raw T (r, 95 % CI, unadjusted p), outside the Holm family; the reference distribution of T per participant (median, quartiles,
+5th and 95th percentiles); † the number of simulated T at or above the real T; † the median simulated `noise_31_40Hz` against the real one, to show that the reference has the roughness it should have.
+
+**What the reference can and cannot show.** σ_i was calibrated to the whole `noise_31_40Hz`, trend included, so the reference answers one question: does the real residual hold more linear trend than the generator produces at the same total
+deviation? An excess near 0 means the generator already reproduces the trend share; it does not mean the residual is free of smooth misfit of another shape. The gate is stricter than in §11ag, because the reference median is never negative.
+
+**Unchanged:** what follows from a failed or a passed gate. In both cases work stops after Stage 1.
+
+### 11ah. Linear trend in the 31–40 Hz residual, Stage 1 — results, read mechanically against §11ag and §11ag-1 (2026-12-07)
+
+**Post-hoc.** Script `revision/review1/r1_residual_trend.py` (SHA-256 73d7917118ad…): `--mode check` on synthetic input passed, then one real-data run, exit code 0, about 3 minutes.
+Output `Revision_Output\review1\residual_trend\`: `r1_residual_trend.json`, `_stats.csv`, `_values.csv` (39 participants), `_reference.csv` (3,900 simulated spectra).
+`noise_31_40Hz` was reproduced in all 39 (largest deviation 1.4e-17). No aperiodic-only fit failed.
+
+**Class comparison** (`no_peak` n = 14, `peak` n = 24; positive r: `no_peak` higher; exact Mann–Whitney p).
+
+| Quantity | Median [quartiles] `no_peak` | Median [quartiles] `peak` | U | p | Holm p | r | 95 % CI | Direction |
+|---|---|---|---|---|---|---|---|---|
+| Excess T | 0.830 [0.765, 0.885] | 0.644 [0.420, 0.826] | 246 | 0.0176 | 0.0224 | 0.464 | [0.069, 0.734] | higher |
+| Detrended SD | 0.0290 [0.0211, 0.0338] | 0.0156 [0.0130, 0.0218] | 251 | 0.0112 | 0.0224 | 0.494 | [0.020, 0.787] | higher |
+| Raw T (descriptive) | 0.891 [0.844, 0.958] | 0.706 [0.490, 0.894] | 248 | 0.0148 | – | 0.476 | [0.083, 0.741] | no verdict |
+
+**Reference distribution of T** (3,900 simulated spectra, pooled): median 0.068, quartiles 0.016 and 0.175, 5th and 95th percentiles 0.001 and 0.413. Real T is above the participant's own reference 95th percentile in
+14 of 14 `no_peak` and 19 of 24 `peak` participants; excess T is ≥ 0.50 in 13 of 14 and 14 of 24. The slope is negative (the residual falls from 31 to 40 Hz) in 13 of 14 and 21 of 24.
+sub-34 (`poor_fit`, in neither group): raw T 0.614, excess T 0.548.
+
+**Gate: passed, by both criteria.** G1: median excess T of `no_peak` 0.830 ≥ 0.50. G2: excess T higher in `no_peak`, and the median ≥ 0.25.
+
+**Reading, applied as written.**
+- **Part of σ_i in the `no_peak` group is smooth misfit.** This does **not** show that a threshold is too high or that a peak was missed. Stage 2 becomes eligible; it is **not started** and needs Amirhossein's confirmation.
+- **Detrended SD higher in `no_peak`:** the difference of §11ae does not rest on the trend alone, and R1 stands as worded. The lower limit of the CI (0.020) is close to 0.
+
+**Observations outside the rule (no verdict).**
+- The trend is not confined to `no_peak`: it dominates in most `peak` participants too. Figure 1 had suggested it in seven participants.
+- S5 says that a smooth departure "would count as roughness". Stage 1 shows that such a departure is present. Whether and how the manuscript says so is decided after Stage 2.
+- The detection-power simulations (§7b, §11c: the 151–216 %) use the same σ_i, so they also belong to the conservative end of the bracket. §11ag does not repeat them.
+- The cause of the fall is not identified. A single-slope (fixed) model that is too flat at high frequencies and the upper flank of a broad component near 30 Hz would both produce it. Under the second, activity at the edge of the beta band would
+  enter `noise_31_40Hz`. Nothing here separates the two.
+
+#### 11ag-2. Where does the 31–40 Hz fall come from? — descriptive cause diagnostic (2026-12-07)
+
+Requested by Amirhossein on 2026-12-07, after §11ah and **before Stage 2**. Written before any residual above 40 Hz was computed. **Descriptive only: no gate, no test, no decision, no simulation.** Stage 2 runs
+whatever it shows. Points marked † are details fixed here by Claude.
+
+**Quantity.** The fixed aperiodic-only fit of each of the 39 participants (2–40 Hz, unchanged, not refitted) is extrapolated to 47 Hz. Residual = log₁₀ power − curve, in every Welch bin from 31 to 47 Hz. OLS slope in Hz
+(log₁₀ units per Hz) over **31–35, 35–40 and 40–47 Hz** (both ends included: 9, 11 and 15 bins). Per participant, and median and quartiles by class (`no_peak` 14, `peak` 24; sub-34 listed only).
+
+**Interpretation, stated in advance (Amirhossein).**
+- **A decline that continues beyond 40 Hz** favours curvature: the fixed model is too flat at high frequencies.
+- **A decline concentrated at 31–35 Hz that flattens beyond 40 Hz** favours the upper tail of a broad upper-beta component entering `noise_31_40Hz`.
+- **Flag for the second case:** beta activity would then have contributed to σ_i. This would be disclosed against the pre-registration. Its exact wording: 31–40 Hz is "a band with no alpha content", and `noise_31_40Hz` is
+  "still an aperiodic/noise-only statistic, never a 13–30 Hz one" (§3.6, §3.7). That the band is also free of beta is assumed there, not written.
+
+**† Counting rule, so that the pattern is not judged by eye.** For a participant with a negative 31–35 Hz slope, R = slope(40–47) / slope(31–35): "continues" if R ≥ 0.5, "flattens" if R < 0.5 (a rise included). A participant without a negative 31–35 Hz slope is "no
+early decline" and favours neither. Counts by class, for all participants and for those with excess T ≥ 0.50 (§11ah), in whom there is a clear trend to explain. The 0.5 is a convention for counting, not a criterion.
+
+**Limits, stated in advance.** †
+- R = 1 is not the expectation under curvature. If the true spectrum simply has a steeper exponent above 31 Hz, the slope per Hz of its residual shrinks as 1/f, which gives R of about 0.76 (33/43.5).
+- Flattening beyond 40 Hz is also what muscle activity or a noise floor would produce, so it does not prove a beta tail. A continuing decline does not exclude a beta tail in addition.
+- **Notch.** The 50 Hz band-stop filter has its passband edge at 47 Hz. The Hann window makes the 47 Hz bin draw in part on frequencies inside the transition band, which lowers it and favours "continues". The 40–47 Hz slope and the counts are
+  therefore repeated over **40–46 Hz** (13 bins) as a check.
+
+**Checks.** The script stops unless the residual at 31–40 Hz reproduces `noise_31_40Hz` and the slope stored in §11ah within 1e-9 in all 39. Script `revision/review1/r1_residual_extrapolation.py`; output `Revision_Output\review1\residual_extrapolation\`.
+
+- **Data-leakage check:** no bin below 31 Hz is reported; no full fit and no peak is computed.
+
+#### 11ag-3. Stage 2 confirmed; implementation details (2026-12-07)
+
+**Amirhossein confirmed Stage 2 on 2026-12-07**, after seeing §11ah, as specified in §11ag, with one addition and one requirement.
+- **Addition: the floor.** The number and the IDs of the participants whose σ*_i hits the floor (detrended SD below the simulated median at σ = 0, so σ*_i = 0) are reported. For them the null stays somewhat rougher than the real residual (§7a), so **with respect to
+  roughness the lenient bound is still somewhat conservative** in these participants. † This does not remove the other caveat of §11ag: the smooth misfit itself is still absent from their nulls. † A participant with σ*_i = 0 without the floor flag is listed separately.
+- **Requirement: resumable.** Every participant of the recalibration and every threshold cell is saved as its own part file when complete (as in §7c), and a restarted run skips the finished parts with identical results. † A manifest with the SHA-256 of the script, the frozen modules
+  and the inputs is written first; a restart under different code or inputs is refused.
+
+**† Two scripts instead of one,** so that the simulation code stays byte-identical while it runs: `r1_detrended_thresholds.py` (modes `check` and `run`: simulation only, reads no beta-band quantity) and `r1_detrended_report.py` (reclassification and report). The search, the null cells and the half-length cells call the frozen
+Stage-4 functions; the only new step is the detrending of the simulated residual (`decompose` of `r1_residual_trend.py`).
+
+**† Checks.** `run` refuses to start unless `check` has passed with the same script: σ_i, the floor flag, the number of grid points and every one of the stored null values and thresholds (full and half length) of sub-01, sub-10 and sub-06 within 1e-9. The report
+must first reproduce the stored classes, the counts at p90, p95 and p99 and the split-half summary from the **original** thresholds. Where σ*_i = σ_i, the new thresholds must equal the stored ones.
+
+**Additional column, no verdict.** † The stored alpha-harmonic flag of every participant who changes class.
+
+### 11ai. Cause diagnostic of the 31–40 Hz fall — results, read against §11ag-2 (2026-12-07)
+
+**Post-hoc, descriptive only.** Written before any Stage 2 result existed. Script `revision/review1/r1_residual_extrapolation.py` (SHA-256 9e301b057a6e…), one run, exit code 0. Output
+`Revision_Output\review1\residual_extrapolation\`: `.json`, `_slopes.csv`, `_residuals.csv`. `noise_31_40Hz`, the exponent and the §11ah slope were reproduced in all 39.
+
+**Slopes of the residual** (log₁₀ units per Hz), median [quartiles].
+
+| Range | `no_peak` (n = 14) | negative | `peak` (n = 24) | negative |
+|---|---|---|---|---|
+| 31–35 Hz | −0.0329 [−0.0546, −0.0176] | 14 | −0.0154 [−0.0256, −0.0092] | 24 |
+| 35–40 Hz | −0.0187 [−0.0424, −0.0078] | 13 | −0.0032 [−0.0152, 0.0009] | 17 |
+| 40–47 Hz | 0.0033 [−0.0029, 0.0073] | 5 | 0.0047 [0.0006, 0.0110] | 6 |
+| 40–46 Hz (notch check) | 0.0031 [−0.0039, 0.0085] | 4 | 0.0055 [0.0017, 0.0112] | 4 |
+
+**Counts:** "flattens" in 13 of 14 `no_peak` and 24 of 24 `peak`; "continues" in 1 (sub-27). Among the participants with excess T ≥ 0.50: 12 of 13 and 14 of 14. The 40–46 Hz check gives the same counts. sub-34 (listed only): "flattens".
+The class-median residual falls from 0.139 at 31 Hz to −0.131 at 39 Hz in `no_peak` (`peak`: 0.022 to −0.085) and then stays between −0.138 and −0.104 up to 47 Hz (`peak`: −0.084 to −0.046), at whole-Hz bins.
+
+**Reading, as stated in advance.** The decline does not continue beyond 40 Hz, so the curvature explanation is **not** favoured. The pattern favours the second case, **the upper tail of a broad component that reaches above 30 Hz and enters `noise_31_40Hz`**.
+- **The match is incomplete.** The second case also expected the decline to be concentrated at 31–35 Hz. In 6 of 14 `no_peak` (sub-01, 13, 27, 33, 39, 41) and 4 of 24 `peak` (sub-02, 05, 21, 30) participants the slope is steeper at 35–40 than at 31–35 Hz (counted from
+  `_slopes.csv`). There the fall reaches to about 40 Hz, so a component of the low gamma range is as compatible as a beta tail.
+- Muscle activity or a noise floor would also flatten the residual beyond 40 Hz (§11ag-2). The diagnostic does not identify the source.
+
+**Flag required by §11ag-2.** If the second case is right, **beta activity contributed to σ_i**, and so raised the thresholds against which beta peaks were tested. The pre-registration calls `noise_31_40Hz` "an aperiodic/noise-only statistic, never a 13–30 Hz one" and describes 31–40 Hz as "a band with no
+alpha content"; it does not discuss beta activity there. This is to be disclosed in the manuscript (wording to be decided with the Stage 2 result). It also limits two statements already made: S5, "A participant's beta peak therefore does not enter it directly", and the leakage statement of §7a, which holds for the
+frequency bins used but not necessarily for the activity in them.
+
+### 11aj. Thresholds calibrated on the detrended residual, Stage 2 — results, read mechanically against §11ag and §11ag-3 (2026-12-07)
+
+**Post-hoc bracketing sensitivity analysis. The pre-registered classification (24 `peak`, 14 `no_peak`, 1 `poor_fit`) stays primary.**
+
+**Run.** `r1_detrended_thresholds.py` (SHA-256 3057eab76aa6…) and `r1_detrended_report.py` (612b95aa0061…). Reproduction check passed: σ_i, all 6,000 null values and all thresholds of sub-01, sub-10 and sub-06 identical to the stored ones (deviation 0).
+Main run 112,450 simulations, check 8,450; no failed fit; exit code 0, one uninterrupted launch. It took 5 h 16 min, not the 2.2 to 2.5 h stated in advance. The report first reproduced the original classes, counts and split-half summary; classes were also recomputed from
+`sim_null_detrended.csv` by separate code, with the same result. Output `Revision_Output\review1\detrended_thresholds\` (report in `report\`).
+
+**Classification at both ends of the bracket** (38 participants with an adequate fit).
+
+| Thresholds | Percentile | `peak` | `no_peak` | % `no_peak` [Clopper–Pearson 95 % CI] |
+|---|---|---|---|---|
+| **Current (conservative bound, primary)** | **p95** | **24** | **14** | **36.8 [21.8, 54.0]** |
+| Current | p90 / p99 | 26 / 21 | 12 / 17 | 31.6 [17.5, 48.7] / 44.7 [28.6, 61.7] |
+| Detrended (lenient bound) | p95 | 37 | 1 | 2.6 [0.1, 13.8] |
+| Detrended | p90 / p99 | 37 / 37 | 1 / 1 | same |
+
+**Changes at p95.** `no_peak` → `peak`: **13** (sub-01, 09, 13, 14, 15, 19, 25, 26, 27, 33, 37, 39, 41). `peak` → `no_peak`: **0**. Unchanged `no_peak`: sub-17, which has no beta-range Gaussian and could not change (§11ag).
+
+| | CF (Hz) | PW | BW (Hz) | Threshold, current → detrended | Alpha-harmonic flag |
+|---|---|---|---|---|---|
+| sub-01 | 21.9 | 0.528 | 2.01 | 0.871 → 0.125 | yes |
+| sub-09 | 13.3 | 0.420 | 2.95 | 0.471 → 0.246 | no |
+| sub-13 | 14.8 | 0.364 | 8.00 (limit) | 0.511 → 0.145 | no |
+| sub-14 | 26.1 | 0.077 | 6.92 | 0.080 → 0.063 | no |
+| sub-15 | 27.7 | 0.200 | 4.58 | 0.327 → 0.134 | no |
+| sub-19 | 28.0 | 0.416 | 7.43 | 0.530 → 0.128 | no |
+| sub-25 | 20.8 | 0.312 | 1.93 | 0.325 → 0.125 | yes |
+| sub-26 | 29.3 | 0.185 | 4.33 | 0.418 → 0.145 | no |
+| sub-27 | 28.5 | 0.263 | 6.71 | 0.550 → 0.190 | no |
+| sub-33 | 17.3 | 0.410 | 7.55 | 0.466 → 0.064 | no |
+| sub-37 | 29.0 | 0.208 | 4.46 | 0.260 → 0.091 | no |
+| sub-39 | 22.4 | 0.475 | 4.21 | 0.523 → 0.110 | yes |
+| sub-41 | 20.4 | 0.223 | 8.00 (limit) | 0.272 → 0.063 | yes |
+
+BW at the 8 Hz limit: 2 of 13. Alpha-harmonic flag: 4 of 13.
+
+**σ and thresholds.** Median σ_i → σ*_i: `no_peak` 0.435 → 0.11, `peak` 0.14 → 0. Median p95 threshold: `no_peak` 0.442 → 0.125, `peak` 0.153 → 0.066. The bounds swap in one participant (sub-20, σ 0.12 → 0.13, `peak` at both).
+
+**Floor (§11ag-3).** σ*_i hits the floor of 0 in **14** participants: 12 `peak` (sub-02, 06, 07, 10, 11, 12, 16, 18, 22, 23, 35, 40) and 2 `no_peak` (sub-14, 41). Five of them (sub-06, 16, 22, 23, 40) were at the floor originally. sub-24 has σ*_i = 0 without the floor flag. For the 14, the null stays somewhat rougher than the
+real detrended residual, so with respect to roughness the lenient bound is still somewhat conservative. The smooth misfit is absent from their nulls too, so this does not make their false-positive rate known.
+
+**Split-half at the detrended half-length thresholds (descriptive).** Agreement 36 of 38 (94.7 %; sub-14 and sub-26 disagree), against 37 of 38 originally; 35 participants with a peak in both halves (originally 20), ICC(2,1) of PW 0.924 (0.919).
+
+**Reading, applied as written: B2** (N = 1 ≤ 12). "More than a third" holds only at the conservative end. Wherever the 14 of 38 or "more than a third" is given as the result, **both counts must accompany it, and the title may not rest on the prevalence or absence of peaks.** The detrended counts are
+labelled post-hoc and do not replace 14 of 38.
+
+**What this does and does not show.**
+- The 24 detected peaks do not depend on the treatment of the trend. **13 of the 14 non-detections do.** The number of participants without a detectable peak is therefore not determined by these data beyond the range 1 to 14 under this bracket (§11ag: not a bound on the true number).
+- It does **not** show that the 13 have a discrete beta rhythm. At the lenient bound the null contains no smooth misfit, and such a misfit can be fitted as a Gaussian. A repeatable misfit would also repeat across halves, so the split-half agreement does not answer this.
+- With §11ai: the fall at 31–40 Hz that raised the thresholds may itself be the tail of a component reaching into the beta band. In that case the conservative bound is partly circular.
+
+**Also affected, not tested here.** The 151–216 % (§11c) and the power curves (§7b) use the original σ_i. The task classification and the rest-versus-task prevalence (§10) use σ calibrated in the same way on the task spectra. The analyses of the detected peaks (the 19 of 24 near twice the alpha frequency, CF and BW reliability) apply to the 24 only.
+
+The manuscript is not changed by this entry.
+
+### 11ak. Reframing of the manuscript after §11aj, and the specification of Supplementary Figure S5 (2026-12-07)
+
+**Decided by Amirhossein on 2026-12-07,** after seeing §11ah–§11aj. The revised text goes to the supervisor; there is no meeting first. The decisions below are applied through one manuscript patch,
+`_review\2026-12-07_calibration_reframe\1_manuscript.patch`, which is **not applied and not committed** until he confirms. No number, classification or analysis changes.
+
+1. **Framing.** The pre-registered 14 of 38 (36.8 % [21.8, 54.0]) stays primary. The lenient bound, 1 of 38 (2.6 % [0.1, 13.8]), stands beside it wherever the prevalence is given as a result (§11ag, B2). Central message: the detectability of a resting beta peak depends on the calibration, so IBF and
+   IBB are not robust individual markers here, also because the split-half reliability of CF and BW was not established; the conflict-graded desynchronization is the robust finding. "The primary result is negative" is removed.
+2. **Disclosure.** The pre-registration describes 31–40 Hz as "a band with no alpha content" and `noise_31_40Hz` as "aperiodic/noise-only". The residual there held a smooth component (§11ah). † The text says that the cause diagnostic **favours** a broad component over curvature of the fixed model and does not
+   identify its source. It does not say "attributes": §11ai reads an incomplete match and leaves low-gamma activity, muscle activity and a noise floor open.
+3. **Title:** "Resting beta peaks as individual markers: calibration-dependent detectability and robust conflict-related beta desynchronization". This settles the title question left open in §11af.
+4. **Task-peak prevalence (Track B, §10h–§10j)** moves to a new Supplementary Analysis S9, with the caveat that it uses the same kind of calibration and was not bracketed. No Discussion argument rests on it.
+5. **The 151–216 % (§11c, §11h)** leaves the Abstract. Results and S5 keep it and state that it was evaluated under the current (conservative) calibration.
+
+**† Consequences followed through in the same patch,** because the old wording would contradict §11aj: the statements that the non-detection is "not an artefact of a single analytic choice" and "not a function of any single threshold choice"; the edge-based methods of Table 1 as convergent evidence for the proportion; the sixth
+limitation's statement that the 14 failed a threshold that was "if anything, too lenient"; S5's "does not enter it directly"; and the statement that release v1.3.1 holds every script behind a reported number.
+
+**Supplementary Figure S5, specified before it is drawn.** Descriptive; no test and no new quantity. † Details by Claude.
+- **Panels (18):** the 13 participants who change class and sub-17, and 4 reference participants with a peak at both calibrations. The references are chosen by rule, not by appearance: ranks 1, 9, 16 and 24 of the 24 `peak` participants, ordered by PW of the tallest beta-range Gaussian minus the current p95 threshold.
+  Order: the 13 by the same margin, then sub-17, then the references.
+- **Each panel:** the data residual and the periodic component of the full fit over 2–40 Hz (the plotted values of Figure 1); the residual from the aperiodic-only fit over 31–47 Hz (§11ai), the curve whose trend was analysed; every beta-range Gaussian; the current and the detrended p95 threshold over 13–30 Hz. Markers: filled if at or above the current threshold, half-filled if
+  only at or above the detrended one, open if below both. One vertical scale that holds both thresholds of every panel; clipped values are marked.
+- **Checks before drawing:** the marker state of the tallest Gaussian must reproduce both stored classes in all 18. Script `revision/review1/r1_fig_threshold_bracket.py`; output `Revision_Output\review1\fig_threshold_bracket\figureS5_threshold_bracket.png` and `.pdf`. The copy to `Paper\media\` is made when the patch is applied.
+
+**Correction of an existing sentence, found while moving Track B to S9.** The manuscript said that both participants whose length-matched task classification differed from the full-length one lay within 0.03 of their threshold.
+By §10i this holds for sub-37 only (PW 0.2928 against 0.2698, and 0.2640 against 0.2702). For sub-26 the full-length PW was 0.2097 against 0.2761, and the tallest Gaussian of the shortened record lay at the lower band edge (13.07 Hz).
+S9 states the two cases separately. No number or classification changes.
+
+**Applied on 2026-12-07 with in-place fixes (decided by Amirhossein; not committed).** `1_manuscript.patch` was applied to `Paper\draft_Nasr.md` and `Paper\supplementary_Nasr.md`, and `figureS5_threshold_bracket.png` was copied to `Paper\media\` (same sha256, d9c764ea84e8…).
+The fixes are in `2_inplace_fixes.patch` in the same folder; only `draft_Nasr.md` changes. They supersede points 1 and 3 above where those call the desynchronization "robust". No number changes.
+- **Title:** "Resting beta peaks as individual markers: calibration-dependent detectability and conflict-graded beta desynchronization".
+- **"Robust" for the conflict effect** stood in four places: the title, the last sentence of the Abstract, the opening of the Discussion and the Conclusion. All four were replaced. Discussion and Conclusion now say what was shown: the scaling held across three methods of aggregating trials (mean, cell median, 20 % trimmed mean; S4) and in the
+  trials with an unpredictable condition. The Abstract, Discussion and Conclusion add that it remains open whether the scaling reflects conflict specifically or response-related processing (S6). The remaining uses of "robust" concern estimators, robustness checks, the false-positive criterion, or IBF and IBB as markers, and stay. The supplement had no such use.
+- **Abstract:** "proved to contain" became "were found to contain". The rest-to-task sentence now says that most of the increase was already present in the within-task control window, with a comparable rise in the 55–95 Hz band. † To stay within 250 words: "the calibration: detection thresholds" became "calibration: thresholds", "upcoming" was dropped before "condition",
+  and "so it cannot be claimed dissociable from muscle activity" became "so muscle activity cannot be excluded". The Abstract has 250 words.
+- **McNemar's test** moved to S9 with the Track B material (method sentence, the 22/6/2 counts and p = .29); it was not deleted.
+- **Open, not changed:** Page's L for all trials is p = 5.4475e-11 in `stage5_erd_stats_trend.csv`. S4 gives 5.4 × 10⁻¹¹, which is correct; the Abstract and Results give 5.5 × 10⁻¹¹. Awaiting Amirhossein's decision.
+
+**Second set of in-place fixes, 2026-12-07 (decided by Amirhossein; not committed).** `3_inplace_fixes.patch` in the same folder; only `draft_Nasr.md` changes.
+- **Page's L, all trials:** p corrected from 5.5 to 5.4 × 10⁻¹¹ in the Abstract and Results (5.4475e-11 in `stage5_erd_stats_trend.csv`; S4 already had 5.4). This closes the open point above. A rounding error only; the test and its reading do not change.
+- **Abstract, last sentence:** "Whether the graded desynchronization reflects conflict specifically or response-related processing remains open." The repeated "Beta desynchronization scaled with conflict" is gone. The Abstract has 247 words.
+- **Introduction:** "the one clearly positive task finding" became "the main positive task finding".
+- **Conclusion:** "Where beta did behave as a control-related signal was in the task" became "Where beta did vary with conflict was in the task".
+
+**Back-matter, Figure S2 and ranges, 2026-12-07 (requested by Amirhossein; not committed).** Patch: `_review\2026-12-07_backmatter_figS2_dashes\1_changes.patch`. No number changes.
+- **Back-matter:** Funding, Conflict of Interest and Author Contributions copied verbatim from `Paper\draft.docx` into `draft_Nasr.md`. Authors and affiliations stay a placeholder; Amirhossein edits them.
+- **Supplementary Figure S2** redrawn from the stored counts in `Rest_Output\nearEdge_sensitivity_analysis.csv` (nothing recomputed; counts at 0.5 Hz checked against Table 1). Script `revision/review1/r1_fig_s2_nearedge.py`; output `Revision_Output\review1\fig_s2_nearedge\figureS2_nearedge_v2.png`, `.pdf` and `.json`, copy in `Paper\media\`.
+  The old `Rest_Output\fig_nearEdge_threshold_sensitivity.png` is untouched. "No stable peak" became "no detectable peak". † The axis reads "flagged as having no detectable peak", because these methods flag a maximum near a band edge and do not apply the pre-registered criterion (§11af). Method names are those of Table 1.
+- **Caption of S2:** the statement that the main text treats the Savitzky-Golay method as a conservative lower bound is removed; the main text does not say so. The caption now says that the range in the main text (20 to 24 of 42) covers the four aperiodic-corrected methods only.
+- **Numeric ranges** written with a hyphen or double hyphen now have an en dash (33 in the main text, 4 in the supplement). The reference list, code, file names, links and compound words are unchanged.
+- **DeLong et al. (1988), pages 837–845:** confirmed by Amirhossein; no change.
+
+**Layout fixes and docx build, 2026-12-07 (requested by Amirhossein; not committed).** Patch: `_review\2026-12-07_docx_layout\1_layout.patch`. No cell content, number or heading wording changes.
+- **Build:** `pandoc draft_Nasr.md -o draft.docx` and `pandoc supplementary_Nasr.md -o supplementary.docx`, run in `Paper\`, with pandoc defaults and no reference document, as in the earlier builds. The previous files are kept as `draft_2026-12-07_backup.docx` and `supplementary_2026-12-07_backup.docx`.
+- **Headings:** bold lines became markdown headings: title `#`, sections `##`, subsections `###`. † Limitations is a subsection of the Discussion; Conclusion and the back-matter are sections.
+- **Tables 2, S6a, S7 (unnumbered) and S8:** relative column widths, so that no word breaks inside. † Three header labels changed where widths alone did not suffice or left no margin: S6a "Condition-mean RT (M1)" to "Condition mean RT (M1)"; S8 "ICC(2,1)" to "ICC (2,1)" and "BCa 95 % CI (not interpreted)" to "BCa 95 % CI (see Note)".
+  The Note and the text of S8 state that the BCa interval is not interpreted.
+- **Also:** the internal note after Benjamini and Hochberg (1995) is removed, and r_rb is written with a subscript in all five places in the text.
+
+**Internal notes removed, 2026-12-07 (requested by Amirhossein; not committed).** Patch: `_review\2026-12-07_internal_notes\1_changes.patch`. Both md files were searched for process notes; both docx files were rebuilt in the same way. No result changes.
+- **Removed:** the sentence at the start of the supplement that every figure was opened and read before its caption was written; a local file path in the closing note of the supplement; † the sentence in EEG Preprocessing on which quality-control file the component counts come from. The provenance itself is unchanged: the counts come from the summary of the 39-participant run.
+- **S8 header:** "ICC(2,1)" is restored. † To make room, "95 % CI (McGraw & Wong)" became "Analytic 95 % CI", the term used in the text of S8, which names McGraw and Wong (1996).
+- **Open:** passages that refer to the earlier version of the manuscript. Awaiting Amirhossein's decision.
+
+**First-submission wording, 2026-12-07 (requested and approved by Amirhossein; applied, not committed).** Patch: `_review\2026-12-07_first_submission\1_changes.patch`. This answers the open item above. No result changes.
+- **Fact confirmed by Amirhossein:** the earlier version of the manuscript was never published, submitted or preprinted. Only its code and derived data are public (v1.0.0, Zenodo 10.5281/zenodo.22232799).
+- **Rule:** references to the earlier manuscript text are removed or rewritten. References to the earlier analysis stay, as "a prior, unpublished analysis of these data", with the DOI once, at the first mention in the Introduction; after that "the prior analysis".
+- **Deleted from the supplement:** the paragraph after the caption of Figure S3 on the figure it replaced, and the closing "Note on a superseded supplementary item".
+- † **"Smaller than previously reported"** is removed in four places (Introduction, Results, Discussion, Conclusion). The comparison itself (40.0 % against 63–73 %, with the two window lengths) stays in the Discussion, attributed to the prior analysis.
+- † **The archive is described as "code and derived data"**, because v1.0.0 holds aggregated tables and no EEG recordings.
+- † **The sentence on the label of C3** in the caption of Figure S1 is deleted; the legend of the figure itself gives the verdict for C3 (ambiguous).
+
+**Open: how Fz, Cz and C4 were chosen in the prior analysis, 2026-12-07.** The manuscript (Results, rest-to-task section; caption of Figure S1) says by a resting-state EMG criterion. The pre-registration (§1) and the ROI entry for Tracks A and B in this log say from the task result. Amirhossein will state how they were chosen; both passages stay unchanged until then.
+- **Resting outputs, checked:** `Rest_Output\beta_emg_contamination_test.csv` flags 108 of 125 channels; Fz, Cz and C4 are among the 17 not flagged. In `Rest_Output\beta_distinct_channels_stats.csv` (sorted by mean z) they are rows 81, 99 and 100, significantly below the whole-head mean.
+- **Code, checked:** the per-channel resting scripts use six channels (Fz, Cz, F3, F4, C3, C4). Of these six, exactly Fz, Cz and C4 are not flagged. `msit_beta_power_by_condition.m` describes them as "the three channels found clean in resting-state". `audit_report.md` (item on channel selection) and `revision_plan.md` (#9) describe the six as fixed in advance. No reason for these six was found in the code, the first draft or this log.
+- **File dates (modification times, so weak evidence):** six-channel outputs 2026-07-12, EMG test 2026-07-30, first task output 2026-08-01.
+- **Planned (requested by Amirhossein):** a two-step description of the selection for both passages, with a short disclosure sentence if it differs from the pre-registration.
+
+**Channel selection of the prior analysis, answered 2026-12-08 (stated and approved by Amirhossein; patch applied, not committed).** Patch: `_review\2026-12-08_channel_selection\1_changes.patch`. This answers the open item above. No result changes.
+- **Step 1 (statement by Amirhossein):** the six channels Fz, Cz, F3, F4, C3 and C4 were chosen before any channel-level analysis, as a starting set of frontal sites (implicated in cognitive control) and central sites (where resting beta is typically maximal). No further rationale or citation is documented.
+- **Step 2 (statement by Amirhossein):** the final three were chosen from resting-state data only. No task result had been seen.
+- **Screening, checked against `beta_channel_stats_emg_test.m` and the two CSV files:** (a) beta power against the whole-head mean (z within participants, Wilcoxon, BH-FDR); (b) Spearman correlation across participants between 13–30 and 55–95 Hz power, flagged if FDR-significant and r > .40.
+  Fz, Cz and C4: r = .38, .32, .31, not flagged, power significantly below the whole-head mean. F3 and F4: r = .72, .85, flagged. C3: r = .41 (0.409), flagged by the rule in the CSV and marked "ambiguous" in the figure.
+- **Correction to earlier records:** the pre-registration (§1, "identified post hoc from the task-based effect") and two entries of this log (the ROI row of the Stage-4 decision table; the ROI entry for Tracks A and B) describe the selection as made from the task result. That is inaccurate. Those texts stay as written; this entry corrects them.
+  The ROI decision is unaffected: the earlier selection was data-driven on these data either way, and the present ROI was chosen independently of it.
+- **Drafted text:** the two steps in Results (rest-to-task section) and in the caption of Figure S1; a disclosure in Methods (Individual Beta Peak Detection) directly after the ROI.
+- † "where resting beta power was **expected** to be maximal" instead of "is typically maximal": there is no citation, and Figure S1 shows Cz, C3 and C4 below the whole-head mean.
+- The wording on the artefact channels in the same paragraph of Methods is corrected in the next entry.
+
+**Correction to §3: the artefact channels overlap the ROI, 2026-12-08 (requested by Amirhossein; applied, not committed).** Patch: `_review\2026-12-08_channel_selection\2_artefact_channels.patch`. No result changes.
+- **Error:** the note on D12 in §3 calls Fz/Cz/C4 "a different, unrelated set from the Stage-4 ROI (C3, Cz, C4, FC1, FC2, CP1, CP2)". The two sets differ, but they share Cz and C4; only Fz lies outside the ROI. §3 stays as written; this entry corrects it. The pre-registration (§3.1.1, "unrelated to the Stage-4 analysis ROI") has the same error and also stays as registered.
+- **What stays true:** the D12 channels and the ROI were set separately and serve different purposes. The rule, the rejected segments and all results are unchanged.
+- **Manuscript, Methods (Individual Beta Peak Detection):** "used only as artefact sentinels and distinct from the analysis region" became "used here only for artefact rejection, two of which (Cz and C4) also belong to the analysis region".
+- † **Manuscript, Limitations (third):** the sentence on the artefact criterion set "three frontocentral channels" against "the analysis region", which implied the same separation. The overlap is now stated there too. Its conclusion is unchanged: the criterion does not bound a band-limited burst in the ROI.
+- **Search:** both md files were searched for further statements of this kind. None was found in the supplement.
+- **Pre-registration note (approved by Amirhossein, 2026-12-08; applied, not committed):** Methods now states that the pre-registration (§3.1.1) calls these channels unrelated to the analysis region, whereas Cz and C4 belong to it, and that this affects no rule or result. The clause "two of which (Cz and C4) also belong to the analysis region" was removed from the preceding sentence there as a repetition; it stays in Limitations. The supplement has no section on deviations from the pre-registration, and none was created. Patch: `3_prereg_note.patch` in the same folder.
+
 ## File locations (as of 2026-11-02)
 - Decision log: `github/eeg-beta-project/docs/decision_log.md` (repo `ahfeizi/EEG-Beta-Power-MSIT`, branch `revision-v2`).
 - Pre-registration: `github/eeg-beta-project/docs/zenodo_preregistration_stage4.md` (same repo/branch).
