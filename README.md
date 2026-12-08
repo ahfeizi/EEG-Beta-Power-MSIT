@@ -1,4 +1,4 @@
-# Absent resting beta peaks and graded conflict-related beta desynchronization in a mini-blocked interference task — analysis code
+# Resting beta peaks as individual markers: calibration-dependent detectability and conflict-graded beta desynchronization — analysis code
 
 Analysis code accompanying the manuscript on resting and task beta-band activity
 in the Nencki-Symfonia EEG dataset.

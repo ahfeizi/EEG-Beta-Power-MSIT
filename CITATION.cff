@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Absent resting beta peaks and graded conflict-related beta desynchronization in a mini-blocked interference task — analysis code"
+title: "Resting beta peaks as individual markers: calibration-dependent detectability and conflict-graded beta desynchronization — analysis code"
 type: software
 authors:
   - family-names: "Feizi"
@@ -11,6 +11,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-3702-8547"
 repository-code: "https://github.com/ahfeizi/EEG-Beta-Power-MSIT"
 license: MIT
+version: 1.4.0
+date-released: "2026-12-08"
 keywords:
   - EEG
   - beta oscillations
