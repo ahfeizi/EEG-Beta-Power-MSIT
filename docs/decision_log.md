@@ -4255,6 +4255,147 @@ The manuscript is not changed by this entry.
 **Requested by Amirhossein on 2026-12-10** for the Participants section. Descriptive; no test, no rule with outcomes. Source: `participants.tsv` and `participants.json` of ds004621 v1.0.3 (the read-only copy at `bidsRoot`; small text files, read with Amirhossein's explicit request), restricted to the 39 subjects of `peaks_primary.csv`.
 Reported: counts per sex level, and mean, SD (n − 1) and range of age. Script `revision/review1/r1_participants_demographics.py`; output `Revision_Output\review1\demographics\r1_participants_demographics.json`. Sex was not examined as a factor in any analysis.
 
+### 11ao. Sample-size sensitivity, the missing confidence intervals, trial counts and two figures, for the Psychophysiology version (`R1-psyp-sensitivity`, 2026-12-11)
+
+**Requested by Amirhossein on 2026-12-11. Post hoc.** Psychophysiology's author guidelines ask for a sample-size
+justification ("especially ... when reporting null effects") and for confidence intervals alongside effect sizes, and
+the comparison with Keil et al. (2014, 2022) found three reporting gaps (trial counts and rejection, a figure of the
+main task result, the task spectra). Every result below the figures was already known when this entry was written, so
+the entry is post hoc in full. It changes no test, no verdict, no classification and no conclusion. It was written
+before anything below was computed or plotted; details marked † are by Claude, and every choice not marked † was made
+by Amirhossein on 2026-12-11.
+
+**Script and output.** `revision/review1/r1_psyp_sensitivity_cis.py` (Python; NumPy, SciPy and Matplotlib versions
+written to the meta JSON). One fixed seed, **20261211** †, with independent child streams per part
+(`numpy.random.SeedSequence.spawn`). New output folder `Revision_Output/review1/psyp_sensitivity/`; the script refuses
+to run if it exists, and no existing file is overwritten. Figures are saved as PDF with TrueType (Type 42) fonts and as
+PNG.
+
+#### 11ao-A. Sensitivity: the smallest effects detectable with 80 % power (method C)
+
+Scope (b) and (c); the paired Wilcoxon tests are out of scope. α = .05. Monte Carlo is primary, with an analytic
+cross-check. Post-hoc power at the observed effects is **not** computed: it is a function of the observed p-value and
+adds nothing.
+
+- **A1. Friedman, k = 4, n = 39.** Data † n × 4 multivariate normal, unit variances, exchangeable within-participant
+  correlation ρ ∈ {0.2, 0.5, 0.8}, condition means δ·(0, 1, 1, 2), the number of conflict sources the design assigns.
+  Test: `scipy.stats.friedmanchisquare`, as in `stage5_erd_stats.py`. For each ρ, δ is found by bisection at which
+  power = 0.80, 10,000 replications per evaluation with common random numbers †. Reported: δ, the mean Kendall's W over
+  the replications at that δ (the detectable W), and the Monte Carlo SE of power. Cross-check: the noncentrality λ of
+  χ²(3) giving 80 % power at α = .05 (`scipy.stats.ncx2`), and W ≈ (λ + 3)/(3n).
+  † Note written before computing: Friedman and Page rank within each participant, so a common participant effect does
+  not change the ranks, and ρ only rescales δ (by √(1 − ρ)). The detectable W and ρ̄ are therefore expected to be the
+  same for every ρ; the three values of ρ are run anyway, as a check of the code. The shape of the effect, δ·(0, 1, 1, 2),
+  is an assumption, and the text says so.
+- **A2. Page's L, three levels, n = 39, one-sided α = .05.** Same data model as A1; the three levels are formed as in
+  the manuscript (00, the mean of S0 and F0, FS). Test: `scipy.stats.page_trend_test(..., ranked=False)`, as in
+  `stage5_erd_stats.py` (asymptotic at n = 39, as stored). Reported: δ and the mean of
+  ρ̄ = 12L / (n k (k² − 1)) − 3(k + 1)/(k − 1), the mean within-participant Spearman correlation between the hypothesized
+  order and the ranks (the scale of 11ao-B3). Cross-check † normal approximation, ρ̄ ≈ (z₀.₉₅ + z₀.₈₀) / √(n (k − 1)).
+- **A3. Mann–Whitney U, 14 against 24, two-sided α = .05.** Data † two normal samples with a location shift. Test:
+  `scipy.stats.mannwhitneyu(method='exact')`, as in `r1_class_roughness.py` (no ties arise with continuous data).
+  Reported: the shift and the mean r_rb = 2U/(n₁n₂) − 1 at 80 % power. Cross-check: Noether's formula.
+- **Holm line.** A3 is repeated at α = .025, the first Holm step of the two-test family in which the main-text
+  comparison (excess over surrogates, r_rb = 0.46) was corrected (`r1_residual_trend_stats.csv`). The Friedman and Page
+  tests were not Holm-corrected in the manuscript, so no Holm threshold applies to A1 and A2, and the text says so.
+- **Type I check †.** The rejection rate at δ = 0 is reported for A1–A3 (10,000 replications). A rate above .055 is
+  flagged to Amirhossein, because it would concern the stored tests, not only this analysis. This matters for A2: the
+  middle level is the mean of two conditions, so under the null it has a smaller variance than the outer levels and
+  the ranks are not exchangeable.
+- **Rule.** Descriptive. The detectable values are reported as such. If an observed effect lies below the detectable
+  value (for example the pre-stimulus W = 0.04), the text states that the test was not sensitive to effects of that
+  size; this agrees with, and does not replace, the existing reading of that comparison, which rests on its confidence
+  interval and Bayes factor. If the Monte Carlo and the analytic value differ by more than 10 % (relative) †, both are
+  reported and the difference is flagged to Amirhossein before any text is written.
+
+#### 11ao-B. Bootstrap confidence intervals
+
+- **Step 0, provenance.** From the stored per-participant inputs (`stage5_erd_per_subject_condition.csv`; the robust
+  cells rebuilt from `stage5_erd_per_trial.csv` with the functions of `stage5_robust_sensitivity.py`;
+  `stage5_rest_vs_task_per_subject.csv`), the script first recomputes every point estimate below (W, L, r_rb) and
+  **stops** if any differs from the stored statistics file by more than 1e-9 relative.
+- **Resampling.** Participants with replacement, B = 10,000, percentile 95 % intervals.
+- **B1. Matched-pairs rank-biserial r** (`stage5_erd_stats.rank_biserial`, imported): the six pooled ERD pairs, the six
+  first-in-mini-block ERD pairs (three are in the text), and the six rest-versus-task comparisons of Table 2 (mean
+  estimator, on the log₁₀ ratio, as in `stage5_rest_vs_task_matched.py`). Known limitation †: for |r| near 1 (0.94,
+  0.95) the bootstrap distribution is bounded at 1 and percentile intervals tend to under-cover; stated in the output.
+- **B2. Kendall's W:** ERD pooled (0.48), first (0.14), later (0.45), first with cell median and 20 % trimmed mean (0.17,
+  0.17); pre-stimulus power first (0.04) and later (0.14). **Method (b), decided by Amirhossein:** W* = ((n − 1) r̄* + 1)/n,
+  with r̄* the mean Spearman correlation over pairs of **distinct original participants** in the resample. Reason †: in a
+  plain resample a participant drawn twice forms a pair with correlation exactly 1; the expected share of such pairs is
+  1/n, so the plain resampled W is pushed upward by about (1 − r̄)/n, which is of the order of W itself for W = 0.04 and
+  0.14. The plain percentile interval (a) is reported as a diagnostic. **Synthetic check †:** 1,000 datasets at each of
+  three effect sizes (chosen so that the expected W at n = 39 is near 0.04, 0.14 and 0.48), 2,000 resamples each;
+  reported: the coverage of (a) and (b) for the expected W at n = 39, estimated from 20,000 further datasets. The
+  check is descriptive and does not change the choice.
+- **B3. Page's L effect size ρ̄** and its bootstrap CI: ERD pooled three-level (L = 525), first three-level (499), first
+  four-level in the reaction-time order 00 < S0 < F0 < FS (1038), pre-stimulus power first three-level (478). ρ̄ is
+  the mean of per-participant Spearman correlations, so the bootstrap is that of a mean.
+- **Not computed:** a CI for the permutation ratio.
+- **Rule.** CIs are added next to the existing estimates and change no verdict. If an interval for an effect reported
+  as significant includes zero, it is reported as it is, and flagged to Amirhossein before any wording is written.
+
+#### 11ao-C. Trial counts and the proportion of rejected task trials (counting only)
+
+- From `stage5_erd_per_subject_condition.csv` (`n_trials` = usable trials): mean, minimum and maximum per condition and
+  class (all, first, later).
+- From `stage5_erd_per_trial.csv`: per participant, the trials inside the analysis blocks (`outside_baseline` = 0 and
+  `outside_active` = 0), those rejected by the 150 µV rule in either window (`rejected_baseline` or `rejected_active`),
+  and the usable ones (`usable` = 1). Reported: the pooled proportion rejected, and its median and range across
+  participants; also the count of trials outside the blocks. The script asserts usable = in-block − rejected and reports
+  any mismatch instead of resolving it.
+
+#### 11ao-D. Two figures
+
+- **D1. New main-text Figure 3, ERD% by condition (plotting only, no computation).** Source: `erd_pct` (the primary,
+  ratio-of-means ERD%) in `stage5_erd_per_subject_condition.csv`. Three panels: all trials, first-in-mini-block, later
+  in a mini-block. Conditions on the x-axis in the order 00, S0, F0, FS (number of conflict sources 0, 1, 1, 2; also the
+  reaction-time order). Each participant is a point, joined across conditions by a thin grey line; the group summary is
+  the median with the interquartile range, the statistic the text reports. Before plotting, the script checks that the
+  medians equal those of `stage5_erd_stats_omnibus.csv` (1e-9 relative). No statistic is drawn on the figure.
+- **D2. Supplementary figure, grand-average task spectra (descriptive only, no statistics).** Rule, fixed here:
+  - Data: the stored trial windows in `<eegOutRoot>/stage5/trials/sub-*_msit_trials.mat` (`base`, 250 samples, −500 to
+    0 ms; `act`, 500 samples, 0 to +1000 ms) and `<eegOutRoot>/stage5/control/sub-*_msit_control.mat` (`ctrl`, 250
+    samples), usable trials only (`trialUsable` = 1, via `trialExported`).
+  - Estimator identical to the ERD analysis (`stage5_erd_by_condition.psd_band`): Welch, Hann, 250 samples, 125 overlap,
+    nfft 250, constant detrend, density scaling, mean averaging (one segment in 250 samples, three in 500), 2 Hz bins;
+    seven-channel ROI averaged on linear power.
+  - Per participant: the linear PSD averaged over the usable trials of each condition × class (first, later) × window
+    (pre-stimulus, post-onset); the control window per condition (first-in-mini-block only, as defined).
+  - Grand average: the mean of log₁₀ power across the 39 participants, 2–100 Hz, one line per condition; the 13–30 Hz
+    and 55–95 Hz bands and the 47–53 Hz band-stop are marked. No statistics, no error bands.
+  - Provenance check: the 13–30 Hz band average of each participant × condition × class spectrum must reproduce
+    `baseline_power_mean` and `active_power_mean` of `stage5_erd_per_subject_condition.csv` (1e-6 relative †, because
+    the windows are stored as float32), or the script stops.
+
+**Also recorded here:** CLAUDE.md gave `E:/Revision_EEG/` as `eegOutRoot`; `config_local.m` sets `D:\Revision_EEG`,
+where the data are, and `E:/Revision_EEG/` is empty. CLAUDE.md is corrected to D: (2026-12-11).
+
+#### 11ao-E. After the first run (2026-12-11; decisions by Amirhossein, written before the rerun)
+
+The first run's outputs in `review1/psyp_sensitivity/` stay as they are; they back the numbers of 11ao-A to 11ao-D1.
+
+- **E1. Deviation from D2, corrected.** The first run pooled the control-window spectrum over conditions, against the
+  D2 rule (per condition). The condition of a control window is that of the first-in-mini-block trial whose
+  inter-mini-block interval holds it (`trialCond` of `stage5_export_control_task.m`). The script gains
+  `--spectra-only`, which reruns D2 alone, per condition, into a new folder `review1/psyp_sensitivity_spectra_v2/`,
+  with the same estimator and the same provenance check (the condition-pooled control band power must still reproduce
+  `control_beta_13_30`). The first run's spectra files are kept and are not used in the manuscript. The rerun also
+  writes `psyp_type1_mc_se.csv`: the binomial Monte Carlo standard error, sqrt(p(1 − p)/R) with R = 10,000, of each
+  simulated type I rate in the first run's `psyp_sensitivity_mc.csv` (bookkeeping only, no new simulation).
+- **E2. Page test, simulated type I rate.** The three-level Page test rejected at 0.0585 under δ = 0 at nominal .05,
+  above the .055 flag of 11ao-A. Reason: the middle level is the mean of two conditions (S0, F0), so under H0 its
+  variance is smaller than that of the outer levels and the within-participant ranks are not exchangeable, which the
+  Page null distribution assumes. Decision: no test is changed; one sentence where the three-level test is described
+  states the rate, the reason and that it changes no conclusion (the two significant results, p = 5.4 × 10⁻¹¹ and
+  2.2 × 10⁻⁴, are far below any plausible inflation of α; L = 478 is not significant); the details go to the new
+  Supplementary section on sample-size sensitivity and confidence intervals. Both drafts.
+- **E3. W intervals bounded at 0.** Method (b) can give a negative lower limit (W = 0.04, computed [−0.02, 0.13]).
+  In the text the interval is truncated at 0, [0, 0.13]; the Supplementary table gives the computed limit with a note
+  that W is bounded at 0.
+- **E4. Abstract.** Brought to ≤ 250 words in both drafts (the IJP limit) by removing the intervals from the Abstract;
+  every interval stays in the Results.
+
 ## File locations (as of 2026-11-02)
 - Decision log: `github/eeg-beta-project/docs/decision_log.md` (repo `ahfeizi/EEG-Beta-Power-MSIT`, branch `revision-v2`).
 - Pre-registration: `github/eeg-beta-project/docs/zenodo_preregistration_stage4.md` (same repo/branch).
