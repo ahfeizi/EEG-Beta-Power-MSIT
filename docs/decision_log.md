@@ -4250,6 +4250,11 @@ Visible in the figure, no verdict: in sub-19 the peak at 28.0 Hz has an upper fl
 
 The manuscript is not changed by this entry.
 
+### 11an. Sex and age of the analysed participants, from participants.tsv (2026-12-10)
+
+**Requested by Amirhossein on 2026-12-10** for the Participants section. Descriptive; no test, no rule with outcomes. Source: `participants.tsv` and `participants.json` of ds004621 v1.0.3 (the read-only copy at `bidsRoot`; small text files, read with Amirhossein's explicit request), restricted to the 39 subjects of `peaks_primary.csv`.
+Reported: counts per sex level, and mean, SD (n − 1) and range of age. Script `revision/review1/r1_participants_demographics.py`; output `Revision_Output\review1\demographics\r1_participants_demographics.json`. Sex was not examined as a factor in any analysis.
+
 ## File locations (as of 2026-11-02)
 - Decision log: `github/eeg-beta-project/docs/decision_log.md` (repo `ahfeizi/EEG-Beta-Power-MSIT`, branch `revision-v2`).
 - Pre-registration: `github/eeg-beta-project/docs/zenodo_preregistration_stage4.md` (same repo/branch).
