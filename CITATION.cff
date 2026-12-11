@@ -11,8 +11,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-3702-8547"
 repository-code: "https://github.com/ahfeizi/EEG-Beta-Power-MSIT"
 license: MIT
-version: 1.4.0
-date-released: "2026-12-08"
+version: 1.5.0
+date-released: "2026-12-11"
 keywords:
   - EEG
   - beta oscillations
